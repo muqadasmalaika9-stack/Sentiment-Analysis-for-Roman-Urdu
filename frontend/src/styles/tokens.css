@@ -1,0 +1,88 @@
+/* ==========================================================================
+   Design tokens — the single source of truth for colour, type and space.
+   Everything downstream references these variables, never raw values.
+   ========================================================================== */
+
+:root {
+  /* --- Surfaces ------------------------------------------------------- */
+  --ink: #0a0a0b;
+  --ink-raised: #121214;
+  --ink-sunken: #060607;
+
+  /* --- Text ----------------------------------------------------------- */
+  --paper: #f4f2ee;
+  --paper-dim: #a8a49c;
+  --paper-faint: #6b6862;
+
+  /* --- Sentiment accents ----------------------------------------------
+     Each sentiment owns one hue. Used only on the verdict word, the
+     confidence bar and the ambient glow — nothing else takes colour. */
+  --positive: #4ade80;
+  --positive-dim: #1f7a42;
+  --negative: #f87171;
+  --negative-dim: #8c2f2f;
+  --neutral: #8b93a8;
+  --neutral-dim: #444a5a;
+  --unknown: #c9a227;
+
+  /* --- Lines ---------------------------------------------------------- */
+  --line: #232326;
+  --line-strong: #34343a;
+
+  /* --- Type ----------------------------------------------------------- */
+  --font-display: 'Instrument Sans Variable', 'Instrument Sans', system-ui, sans-serif;
+  --font-body: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Fluid display sizes — scale with viewport, clamp at both ends so the
+     headline never gets absurd on ultrawide or unreadable on a phone. */
+  --step-hero: clamp(3rem, 11vw, 9rem);
+  --step-verdict: clamp(3.5rem, 15vw, 11rem);
+  --step-lead: clamp(1.05rem, 2.2vw, 1.5rem);
+  --step-body: clamp(0.95rem, 1.4vw, 1.05rem);
+  --step-small: 0.8125rem;
+  --step-micro: 0.6875rem;
+
+  /* --- Space ---------------------------------------------------------- */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4rem;
+  --sp-9: 6rem;
+
+  /* --- Shape ---------------------------------------------------------- */
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  /* --- Motion ---------------------------------------------------------
+     One easing curve and two durations. Consistency reads as intent. */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 180ms;
+  --dur-mid: 420ms;
+  --dur-slow: 720ms;
+
+  --maxw: 1080px;
+}
+
+/* Sentiment-driven accent, set on a wrapper and inherited by children. */
+[data-sentiment='positive'] {
+  --accent: var(--positive);
+  --accent-dim: var(--positive-dim);
+}
+[data-sentiment='negative'] {
+  --accent: var(--negative);
+  --accent-dim: var(--negative-dim);
+}
+[data-sentiment='neutral'] {
+  --accent: var(--neutral);
+  --accent-dim: var(--neutral-dim);
+}
+[data-sentiment='unknown'] {
+  --accent: var(--unknown);
+  --accent-dim: #6b5814;
+}

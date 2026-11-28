@@ -1,0 +1,73 @@
+.examples {
+  width: 100%;
+  max-width: 720px;
+  margin-top: var(--sp-6);
+}
+
+.examples__label {
+  font-size: var(--step-micro);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--paper-faint);
+  margin-bottom: var(--sp-3);
+}
+
+.examples__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.examples__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  font-size: var(--step-small);
+  color: var(--paper-dim);
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease),
+    background-color var(--dur-fast) var(--ease);
+}
+
+.examples__chip:hover:not(:disabled) {
+  border-color: var(--line-strong);
+  color: var(--paper);
+  background: var(--ink-raised);
+}
+
+.examples__chip:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.examples__text {
+  max-width: 34ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The dot carries the sentiment, quietly. */
+.examples__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+
+.examples__dot[data-sentiment='positive'] {
+  background: var(--positive);
+}
+.examples__dot[data-sentiment='negative'] {
+  background: var(--negative);
+}
+.examples__dot[data-sentiment='neutral'] {
+  background: var(--neutral);
+}

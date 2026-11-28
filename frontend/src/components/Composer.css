@@ -1,0 +1,129 @@
+.composer {
+  width: 100%;
+  max-width: 720px;
+}
+
+.composer__field {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-5);
+  background: var(--ink-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    background-color var(--dur-fast) var(--ease);
+}
+
+.composer__field:focus-within {
+  border-color: var(--line-strong);
+  background: #16161a;
+}
+
+.composer__input {
+  flex: 1;
+  resize: none;
+  border: none;
+  background: transparent;
+  color: var(--paper);
+  font-size: var(--step-lead);
+  line-height: 1.45;
+  padding: var(--sp-2) 0;
+  min-height: 2.4em;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.composer__input::placeholder {
+  color: var(--paper-faint);
+}
+
+.composer__input:focus {
+  outline: none;
+}
+
+.composer__input:disabled {
+  opacity: 0.5;
+}
+
+.composer__submit {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  color: var(--ink);
+  transition:
+    opacity var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+
+.composer__submit:hover:not(:disabled) {
+  transform: translateX(2px);
+}
+
+.composer__submit:disabled {
+  opacity: 0.18;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.composer__spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(10, 10, 11, 0.25);
+  border-top-color: var(--ink);
+  border-radius: 50%;
+  animation: spin 620ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.composer__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-4);
+  margin-top: var(--sp-3);
+  padding: 0 var(--sp-2);
+  min-height: 1.2em;
+}
+
+.composer__hint {
+  font-size: var(--step-small);
+  color: var(--paper-faint);
+  letter-spacing: 0.01em;
+}
+
+.composer__hint-sep {
+  margin: 0 var(--sp-2);
+  opacity: 0.5;
+}
+
+.composer__count {
+  font-size: var(--step-small);
+  color: var(--paper-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 560px) {
+  .composer__field {
+    padding-left: var(--sp-4);
+  }
+
+  .composer__hint-sep,
+  .composer__hint {
+    display: none;
+  }
+
+  .composer__meta {
+    justify-content: flex-end;
+  }
+}

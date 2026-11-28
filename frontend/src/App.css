@@ -1,0 +1,165 @@
+/* ==========================================================================
+   App shell: header, hero, content column, footer.
+   ========================================================================== */
+
+.app {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: 0 var(--sp-6);
+  overflow: hidden;
+}
+
+/* Ambient accent wash, anchored top-centre. It responds to the last
+   result but stays well under the text so contrast is never compromised. */
+.app__glow {
+  position: fixed;
+  top: -30vh;
+  left: 50%;
+  width: min(140vw, 1400px);
+  height: 90vh;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    color-mix(in srgb, var(--accent, #2a2a2e) 13%, transparent),
+    transparent 62%
+  );
+  opacity: 0.85;
+  pointer-events: none;
+  transition: background var(--dur-slow) var(--ease);
+  z-index: 0;
+}
+
+.app__header,
+.app__main,
+.app__footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* --- Header -------------------------------------------------------------- */
+
+.app__header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: var(--sp-6) 0 var(--sp-7);
+  font-size: var(--step-small);
+}
+
+.app__mark {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--paper);
+}
+
+.app__mark-sub {
+  color: var(--paper-faint);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: var(--step-micro);
+}
+
+/* --- Main ---------------------------------------------------------------- */
+
+.app__main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding-bottom: var(--sp-8);
+}
+
+.app__intro {
+  max-width: 760px;
+  margin-bottom: var(--sp-7);
+}
+
+.app__headline {
+  font-size: var(--step-hero);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  margin-bottom: var(--sp-5);
+}
+
+/* The italic word is the only typographic flourish — it earns the
+   emphasis because it is the question the whole page answers. */
+.app__headline em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--paper-dim);
+}
+
+.app__lede {
+  font-size: var(--step-lead);
+  color: var(--paper-dim);
+  max-width: 52ch;
+  line-height: 1.5;
+}
+
+.app__composer-wrap {
+  width: 100%;
+}
+
+/* --- Actions ------------------------------------------------------------- */
+
+.app__actions {
+  width: 100%;
+  max-width: 720px;
+  margin-top: var(--sp-6);
+}
+
+.app__reset {
+  font-size: var(--step-small);
+  color: var(--paper-faint);
+  padding: var(--sp-2) 0;
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.app__reset:hover {
+  color: var(--paper);
+}
+
+/* --- Footer -------------------------------------------------------------- */
+
+.app__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  width: 100%;
+  max-width: var(--maxw);
+  margin: auto auto 0;
+  padding: var(--sp-6) 0 var(--sp-5);
+  font-size: var(--step-micro);
+  color: var(--paper-faint);
+  letter-spacing: 0.02em;
+}
+
+.app__footer-dot {
+  opacity: 0.4;
+}
+
+/* --- Responsive ---------------------------------------------------------- */
+
+@media (max-width: 720px) {
+  .app {
+    padding: 0 var(--sp-5);
+  }
+
+  .app__header {
+    padding: var(--sp-5) 0 var(--sp-6);
+  }
+
+  .app__intro {
+    margin-bottom: var(--sp-6);
+  }
+}
